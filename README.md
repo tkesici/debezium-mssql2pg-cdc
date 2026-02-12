@@ -1,9 +1,19 @@
+# Debezium Demo (MSSQL -> Kafka -> PostgreSQL)
 
-Step 1: Run Kafka, MSSQL, Debezium:
-> docker-compose up -d
+## Description
+This setup captures changes from MSSQL using Debezium and prepares them to be synced to PostgreSQL.
 
-Step 2: Connect to MSSQL and run:
+
+### Step 1: Run Infrastructure
+- Start all services (MSSQL, Postgres, Kafka, Zookeeper, Debezium)
+
+```shell
+docker-compose up -d
 ```
+
+### Step 2: Prepare MSSQL (Source)
+- Connect to MSSQL and run the following script to create DB, Enable CDC, and insert example data
+```tsql
 CREATE DATABASE EMDS
 GO
 USE EMDS
@@ -29,7 +39,20 @@ INSERT INTO HOTEL (NAME) VALUES ('HOTEL F');
 GO
 ```
 
-Step 3: Create a connector:
+### Step 3: Prepare PostgreSQL (Destination)
+- Connect to PostgreSQL and run the following SQL to create the destination table:
+
+```postgresql
+CREATE TABLE hotel (
+id INT PRIMARY KEY,
+name VARCHAR(100)
+);
+```
+
+### Step 4: Create Debezium Connector
+- Register the connector to start listening to MSSQL changes.
+
+*(**table.include.list** should be dbo.HOTEL to match the schema)*
 
 ```
 curl --location 'http://localhost:8083/connectors/' \
@@ -49,9 +72,12 @@ curl --location 'http://localhost:8083/connectors/' \
     "database.encrypt": "false",
 
     "topic.prefix": "fullfillment",
-    "table.include.list": "HOTEL",
+    "table.include.list": "dbo.HOTEL",
     "schema.history.internal.kafka.bootstrap.servers": "kafka:29092",
     "schema.history.internal.kafka.topic": "schema-changes.inventory"
   }
 }'
 ```
+
+### Step 5: Verify in Kafka UI
+> Go to http://localhost:8080 and check the topic: fullfillment.EMDS.dbo.HOTEL

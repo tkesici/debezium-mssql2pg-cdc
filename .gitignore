@@ -85,3 +85,7 @@ fabric.properties
 *.iml
 out
 gen
+
+# Node.js
+
+node_modules
