@@ -1,14 +1,18 @@
-# Debezium Demo (MSSQL -> Kafka -> PostgreSQL)
+# Debezium MSSQL2PG Change Data Capture
 
 ## Description
-This setup captures changes from MSSQL using Debezium and prepares them to be synced to PostgreSQL.
+This setup captures changes from MSSQL using Debezium and Kafka, then prepares them to be synced to PostgreSQL.
 
-
-### Step 1: Run Infrastructure
+### Step 1: Prepare Infrastructure
 - Start all services (MSSQL, Postgres, Kafka, Zookeeper, Debezium)
 
 ```shell
 docker-compose up -d
+```
+
+- Install packages
+```shell
+npm install
 ```
 
 ### Step 2: Prepare MSSQL (Source)
@@ -81,3 +85,9 @@ curl --location 'http://localhost:8083/connectors/' \
 
 ### Step 5: Verify in Kafka UI
 > Go to http://localhost:8080 and check the topic: fullfillment.EMDS.dbo.HOTEL
+ 
+
+## Cleanup
+```shell
+docker-compose down --remove-orphans
+```

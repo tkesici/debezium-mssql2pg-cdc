@@ -1,0 +1,13 @@
+{
+  "name": "debezium-mssql2pg-cdc",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node src/sync.cjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "dotenv": "^17.2.4",
+    "kafkajs": "^2.2.4",
+    "pg": "^8.18.0"
+  }
+}

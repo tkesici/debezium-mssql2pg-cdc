@@ -89,3 +89,5 @@ gen
 # Node.js
 
 node_modules
+
+.env
